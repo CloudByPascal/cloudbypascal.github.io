@@ -16,6 +16,7 @@ const postsWithMeta = allPosts.map(post => {
 });
 
 const categories = ['All', ...Array.from(new Set(allPosts.map(p => p.data.category)))];
+const starterPost = allPosts.find(post => post.id === 'how-to-secure-your-emergency-access');
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -38,44 +39,54 @@ const websiteSchema = {
 <BaseLayout>
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
 
-  <!-- Author Hero Header -->
-  <section class="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 py-14 sm:py-20">
+  <!-- Reader introduction -->
+  <section class="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 py-10 sm:py-14">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-6">
+      <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 mb-3">Entra ID Field Notes</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl leading-tight">
+        Practical Entra ID security guides for identity teams
+      </h1>
+      <p class="text-base text-slate-700 dark:text-slate-300 max-w-3xl leading-relaxed mt-4">
+        Secure administrative access, understand Conditional Access, and put Microsoft cloud identity guidance into practice.
+        Explore step-by-step guides, architecture diagrams, and operational lessons.
+      </p>
+
+      <div class="flex items-center gap-4 mt-6">
         <img src="/assets/img/pascal-riester.png" alt="Pascal Riester" width="96" height="96" loading="eager" decoding="async"
-          class="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl object-cover object-top ring-4 ring-blue-500/20 shadow-xl shadow-blue-500/10 shrink-0"
+          class="w-14 h-14 rounded-2xl object-cover object-top ring-2 ring-blue-500/20 shadow-sm shrink-0"
           onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2245%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>PR</text></svg>'">
         <div>
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 mb-2">
-            <span>Microsoft Identity & Access Specialist</span>
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">Pascal Riester</h1>
-          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mt-1 font-medium">
+          <p class="text-base font-bold text-slate-900 dark:text-white">By Pascal Riester</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
             Identity & Access Administrator • Microsoft Entra ID • Cloud Security Architect
           </p>
         </div>
       </div>
 
-      <p class="text-base text-slate-700 dark:text-slate-300 max-w-3xl leading-relaxed">
-        Specializing in <strong>Microsoft Entra ID (Azure AD)</strong>, <strong>Conditional Access</strong>,
-        <strong>Privileged Identity Management (PIM)</strong>, <strong>Identity Governance</strong>, and Zero Trust
-        access architecture within the Microsoft Cloud.
-      </p>
-
-      <!-- Topic Pills -->
-      <div class="flex flex-wrap gap-2 mt-6">
-        <button type="button" data-filter-category="Entra ID" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">🛡️ Microsoft Entra ID</button>
-        <button type="button" data-filter-category="Conditional Access" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">🔐 Conditional Access Frameworks</button>
-        <button type="button" data-filter-query="CAE" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">⚡ Continuous Access Evaluation (CAE)</button>
-        <button type="button" data-filter-query="PIM" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">👑 Privileged Identity Management (PIM)</button>
-        <button type="button" data-filter-query="ZeroTrust" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">🌐 Zero Trust & Network Security</button>
-        <button type="button" data-filter-query="Governance" class="topic-pill text-xs px-3 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-medium hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">🔄 Identity Lifecycle & Governance</button>
+      <div class="flex flex-wrap items-center gap-3 mt-6">
+        <a href="#main-content" class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+          Browse articles
+        </a>
+        <a href="/rss.xml" class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+          Subscribe via RSS
+        </a>
       </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Add the feed to your RSS reader to follow new articles.</p>
+
+      {starterPost && (
+        <aside aria-labelledby="start-here-heading" class="mt-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h2 id="start-here-heading" class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Start here</h2>
+          <a href={`/${starterPost.id}/`} class="inline-flex items-center min-h-11 mt-1 text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+            {starterPost.data.title}
+          </a>
+          <p class="text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">{starterPost.data.summary}</p>
+        </aside>
+      )}
     </div>
   </section>
 
   <!-- Main Article Section -->
-  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 flex-grow w-full">
     
     <!-- Controls: Search & Category Filters -->
     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 border-b border-slate-200 dark:border-slate-800">
@@ -84,7 +95,7 @@ const websiteSchema = {
       <div class="flex flex-wrap items-center gap-1.5" id="category-filters" aria-label="Article categories">
         {categories.map((cat, idx) => (
           <button
-            class={`category-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${
+            class={`category-filter-btn min-h-11 min-w-11 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 ${
               idx === 0
                 ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm active-filter'
                 : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700'
@@ -109,7 +120,7 @@ const websiteSchema = {
           id="search-input"
           aria-label="Search articles and tags"
           placeholder="Search articles & tags..."
-          class="w-full pl-9 pr-4 py-1.5 text-xs rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
+          class="w-full min-h-11 pl-9 pr-4 py-1.5 text-sm rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all"
         />
       </div>
 
@@ -119,6 +130,13 @@ const websiteSchema = {
     <div class="flex items-center justify-between py-4 text-xs text-slate-500 dark:text-slate-400">
       <div id="articles-count" role="status" aria-live="polite">Showing <span class="font-bold text-slate-900 dark:text-white" id="count-number">{allPosts.length}</span> articles</div>
       <div>Curated technical write-ups</div>
+    </div>
+
+    <div id="search-status" class="hidden mb-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+      <p id="search-status-message" role="status" aria-live="polite" aria-atomic="true" class="text-sm text-slate-700 dark:text-slate-300"></p>
+      <button type="button" id="retry-search-btn" class="hidden mt-2 min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-800">
+        Retry full-text search
+      </button>
     </div>
 
     <!-- Article Cards Grid -->
@@ -166,7 +184,7 @@ const websiteSchema = {
                     <button
                       type="button"
                       data-tag={tag}
-                      class="tag-filter-pill text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/60 dark:hover:text-blue-400 transition-colors font-mono"
+                      class="tag-filter-pill min-h-11 min-w-11 text-[11px] px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/60 dark:hover:text-blue-400 transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     >
                       #{tag}
                     </button>
@@ -177,7 +195,7 @@ const websiteSchema = {
               <!-- Read Action -->
               <a
                 href={postUrl}
-                class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform"
+                class="inline-flex items-center gap-1.5 min-h-11 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               >
                 <span>Read Full Article</span>
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -201,7 +219,7 @@ const websiteSchema = {
       <button
         type="button"
         id="reset-filters-btn"
-        class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-sm"
+        class="mt-4 inline-flex items-center gap-1.5 min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         Reset filters
       </button>
@@ -215,31 +233,46 @@ const websiteSchema = {
     const searchInput = document.getElementById('search-input');
     const filterButtons = document.querySelectorAll('.category-filter-btn');
     const tagButtons = document.querySelectorAll('.tag-filter-pill');
-    const topicPills = document.querySelectorAll('.topic-pill');
     const resetFiltersBtn = document.getElementById('reset-filters-btn');
     const postCards = document.querySelectorAll('.post-card');
     const countNumber = document.getElementById('count-number');
     const noResults = document.getElementById('no-results');
-    const mainContent = document.getElementById('main-content');
+    const searchStatus = document.getElementById('search-status');
+    const searchStatusMessage = document.getElementById('search-status-message');
+    const retrySearchBtn = document.getElementById('retry-search-btn');
 
-    const INACTIVE_FILTER_CLASSES = 'category-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
-    const ACTIVE_FILTER_CLASSES = 'category-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm active-filter';
+    const INACTIVE_FILTER_CLASSES = 'category-filter-btn min-h-11 min-w-11 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700';
+    const ACTIVE_FILTER_CLASSES = 'category-filter-btn min-h-11 min-w-11 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm active-filter';
 
     let searchIndexMap = null;
     let searchIndexPromise = null;
+    let searchState = 'idle';
 
     function ensureSearchIndex() {
-      if (searchIndexMap) return Promise.resolve(searchIndexMap);
+      if (searchIndexMap) return;
       if (searchIndexPromise) return searchIndexPromise;
+      searchState = 'loading';
       searchIndexPromise = fetch('/search-index.json')
-        .then(res => (res.ok ? res.json() : []))
-        .then(items => {
-          searchIndexMap = new Map(items.map(item => [item.id, item.content || '']));
-          return searchIndexMap;
+        .then(res => {
+          if (!res.ok) throw new Error(`Search index request failed: HTTP ${res.status}`);
+          return res.json();
         })
-        .catch(() => {
-          searchIndexMap = new Map();
-          return searchIndexMap;
+        .then(items => {
+          if (!Array.isArray(items) || !items.every(item =>
+            item && typeof item.id === 'string' && typeof item.content === 'string'
+          )) {
+            throw new Error('Search index contains invalid entries');
+          }
+          searchIndexMap = new Map(items.map(item => [item.id, item.content]));
+          searchState = 'ready';
+        })
+        .catch(error => {
+          console.error('Unable to load full-text search:', error);
+          searchState = 'error';
+        })
+        .finally(() => {
+          searchIndexPromise = null;
+          applyFilter({ syncUrl: false });
         });
       return searchIndexPromise;
     }
@@ -282,8 +315,8 @@ const websiteSchema = {
       const rawQuery = (searchInput?.value || '').trim();
       const query = rawQuery.toLowerCase();
 
-      if (query && !searchIndexMap) {
-        ensureSearchIndex().then(() => applyFilter({ syncUrl: false }));
+      if (query && searchState === 'idle') {
+        ensureSearchIndex();
       }
 
       let visibleCount = 0;
@@ -308,7 +341,18 @@ const websiteSchema = {
       });
 
       if (countNumber) countNumber.textContent = String(visibleCount);
-      if (noResults) noResults.classList.toggle('hidden', visibleCount > 0);
+      const isLoading = Boolean(query) && searchState === 'loading';
+      const hasError = Boolean(query) && searchState === 'error';
+      if (searchStatus) searchStatus.classList.toggle('hidden', !isLoading && !hasError);
+      if (searchStatusMessage) {
+        searchStatusMessage.textContent = isLoading
+          ? 'Loading full-text search. Matches in titles, summaries and tags are shown meanwhile.'
+          : hasError
+            ? 'Full-text search is unavailable. Only titles, summaries and tags are being searched.'
+            : '';
+      }
+      if (retrySearchBtn) retrySearchBtn.classList.toggle('hidden', !hasError);
+      if (noResults) noResults.classList.toggle('hidden', visibleCount > 0 || isLoading);
       if (syncUrl) syncUrlParams(rawQuery);
     }
 
@@ -328,22 +372,10 @@ const websiteSchema = {
       });
     });
 
-    topicPills.forEach(pill => {
-      pill.addEventListener('click', () => {
-        const targetCategory = pill.getAttribute('data-filter-category');
-        const targetQuery = pill.getAttribute('data-filter-query');
-
-        if (targetCategory) {
-          selectCategoryByName(targetCategory);
-          if (searchInput) searchInput.value = '';
-        } else if (targetQuery) {
-          selectCategoryByName('All');
-          if (searchInput) searchInput.value = targetQuery;
-        }
-
-        applyFilter();
-        mainContent?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
+    retrySearchBtn?.addEventListener('click', () => {
+      searchInput?.focus();
+      ensureSearchIndex();
+      applyFilter({ syncUrl: false });
     });
 
     resetFiltersBtn?.addEventListener('click', () => {

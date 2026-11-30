@@ -7,6 +7,7 @@
     "start": "node ./scripts/astro.mjs dev",
     "build": "node ./scripts/astro.mjs check && node ./scripts/astro.mjs build && node ./scripts/validate-feeds.mjs",
     "preview": "node ./scripts/astro.mjs preview",
+    "test": "node --test ./scripts/site-interactions.test.mjs",
     "check": "node ./scripts/astro.mjs check",
     "validate": "node ./scripts/astro.mjs check && node ./scripts/validate-feeds.mjs",
     "astro": "node ./scripts/astro.mjs"

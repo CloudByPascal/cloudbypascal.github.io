@@ -36,6 +36,7 @@ Cross-published and syndicated with [Medium (@riesterpascal)](https://medium.com
 │   └── robots.txt
 ├── scripts/
 │   ├── astro.mjs                 # Astro CLI wrapper (Windows drive casing fix)
+│   ├── site-interactions.test.mjs # Node regression tests for search recovery & lightbox behavior
 │   └── validate-feeds.mjs        # Post-build XML feed, search index & dist link/asset check
 ├── src/
 │   ├── components/
@@ -79,9 +80,22 @@ npm run build
 # Typecheck and validate Astro templates
 npm run check
 
+# Run focused interaction regression tests (no additional test framework)
+npm test
+
 # Preview production build locally
 npm run preview
 ```
+
+---
+
+## Reading & Following the Blog
+
+- The homepage introduces the practical focus of the blog and recommends the published **Emergency Access Accounts** guide in a **Start here** section. This recommendation is hidden if that article is removed or marked as a draft.
+- Categories are derived from published articles. Search, clickable tags, and shareable `?q=...&category=...` filters remain available.
+- Full-text search loads its index on demand. While loading, it shows metadata matches; if loading fails, a visible notice explains that only titles, summaries, and tags are searched. **Retry full-text search** retries the index without losing the current filters.
+- **Subscribe via RSS** links on the homepage and at the end of articles open `/rss.xml`. Add that URL to a feed reader to follow new articles; following on Medium remains available.
+- Unlinked article images open in a keyboard-accessible lightbox with focus restored on close. Existing linked images retain their navigation. The interface also respects reduced-motion preferences.
 
 ---
 

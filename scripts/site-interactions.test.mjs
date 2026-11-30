@@ -257,6 +257,7 @@ test('a completed retry does not restore a query cleared while loading', async (
 test('lightbox uses a native trigger, restores focus, and leaves linked images intact', () => {
   const fixture = documentFixture();
   const dialog = fixture.add('image-lightbox', 'dialog');
+  const stage = fixture.add('lightbox-stage');
   const expanded = fixture.add('lightbox-img', 'img');
   const caption = fixture.add('lightbox-caption');
   const close = fixture.add('lightbox-close', 'button');
@@ -285,6 +286,18 @@ test('lightbox uses a native trigger, restores focus, and leaves linked images i
   assert.equal(dialog.open, true);
   assert.equal(expanded.src, image.currentSrc);
   assert.equal(caption.textContent, image.alt);
+  dialog.dispatch('click', caption);
+  assert.equal(dialog.open, true);
+  dialog.dispatch('click', stage);
+  assert.equal(dialog.open, false);
+  assert.equal(fixture.document.activeElement, trigger);
+  trigger.dispatch('click');
+  assert.equal(dialog.open, true);
+  dialog.dispatch('click', dialog);
+  assert.equal(dialog.open, false);
+  assert.equal(fixture.document.activeElement, trigger);
+  trigger.dispatch('click');
+  assert.equal(dialog.open, true);
   dialog.dispatch('click', close);
   assert.equal(dialog.open, false);
   assert.equal(fixture.document.activeElement, trigger);

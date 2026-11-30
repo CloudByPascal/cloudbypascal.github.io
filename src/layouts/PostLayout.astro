@@ -345,12 +345,12 @@ const jsonLd = [
 
 
   <!-- Image Lightbox Modal -->
-  <dialog id="image-lightbox" aria-label="Expanded article image" class="p-0 bg-transparent border-0 outline-none max-w-6xl w-auto overflow-visible">
+  <dialog id="image-lightbox" aria-label="Expanded article image" class="p-0 bg-transparent border-0 outline-none">
     <button type="button" id="lightbox-close" class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 inline-flex items-center justify-center min-h-11 min-w-11 p-2.5 rounded-full bg-slate-900/80 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700/80 shadow-2xl backdrop-blur-md transition-all hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400" aria-label="Close image" autofocus>
       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
     </button>
-    <div class="relative p-2 sm:p-4 flex flex-col items-center max-w-full">
-      <img id="lightbox-img" src="" alt="" class="max-h-[85vh] max-w-[92vw] object-contain rounded-2xl shadow-2xl border border-slate-800 bg-slate-950/90 cursor-zoom-out" />
+    <div id="lightbox-stage" class="relative m-auto p-4 sm:p-6 flex flex-col items-center max-w-[96vw] sm:max-w-[92vw]">
+      <img id="lightbox-img" src="" alt="" class="max-h-[82vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl border border-slate-800 bg-slate-950/90 cursor-zoom-out" />
       <p id="lightbox-caption" class="mt-3 text-xs sm:text-sm text-slate-300 text-center font-medium max-w-2xl px-4 py-1.5 bg-slate-900/90 border border-slate-800 rounded-xl shadow-lg hidden"></p>
     </div>
   </dialog>
@@ -628,6 +628,7 @@ const jsonLd = [
 
     function initImageLightbox() {
       const dialog = document.getElementById('image-lightbox');
+      const lightboxStage = document.getElementById('lightbox-stage');
       const lightboxImg = document.getElementById('lightbox-img');
       const lightboxCaption = document.getElementById('lightbox-caption');
       if (!dialog || !lightboxImg) return;
@@ -672,7 +673,12 @@ const jsonLd = [
 
       if (dialog.dataset.lightboxInitialized !== 'true') {
         dialog.addEventListener('click', (e) => {
-          if (e.target === dialog || e.target.closest('#lightbox-close') || e.target === lightboxImg) {
+          if (
+            e.target === dialog ||
+            (lightboxStage && e.target === lightboxStage) ||
+            e.target.closest('#lightbox-close') ||
+            e.target === lightboxImg
+          ) {
             dialog.close();
           }
         });

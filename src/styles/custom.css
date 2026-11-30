@@ -237,6 +237,17 @@ code, kbd, samp, pre {
   color: #64748b;
   transition: all 0.2s ease;
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.copy-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.dark .copy-btn:focus-visible {
+  outline-color: #60a5fa;
 }
 
 .copy-btn:hover {
@@ -449,6 +460,30 @@ code, kbd, samp, pre {
   border-color: #1e293b;
 }
 
+.image-lightbox-trigger {
+  display: inline-block;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 1.5rem 0;
+  border-radius: 1rem;
+  cursor: zoom-in;
+  vertical-align: middle;
+}
+
+.markdown-content .image-lightbox-trigger img {
+  margin: 0;
+}
+
+.image-lightbox-trigger:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 4px;
+}
+
+.dark .image-lightbox-trigger:focus-visible {
+  outline-color: #60a5fa;
+}
+
 /* Lightbox Modal */
 dialog#image-lightbox::backdrop {
   background: rgba(2, 6, 23, 0.85);
@@ -501,6 +536,10 @@ dialog#image-lightbox[open] {
   text-decoration: none;
   vertical-align: middle;
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
 }
 
 .dark .heading-anchor-link {
@@ -522,6 +561,27 @@ dialog#image-lightbox[open] {
 
 summary::-webkit-details-marker {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .markdown-content img:hover,
+  .post-card .group-hover\:translate-x-1,
+  #lightbox-close:hover,
+  header img {
+    transform: none;
+    translate: none;
+    scale: none;
+  }
 }
 
 /* GitHub-style Callout / Admonition blocks */

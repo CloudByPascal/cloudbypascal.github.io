@@ -12,11 +12,14 @@ const postsWithMeta = allPosts.map(post => {
     post,
     readingTime: `${Math.ceil(wordCount / 200)} min read`,
     postUrl: `/${post.id}/`,
+    displayDate: new Date(`${post.data.date}T00:00:00Z`).toLocaleDateString('en-US', {
+      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC',
+    }),
   };
 });
 
 const categories = ['All', ...Array.from(new Set(allPosts.map(p => p.data.category)))];
-const starterPost = allPosts.find(post => post.id === 'how-to-secure-your-emergency-access');
+const avatarFallback = "this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2245%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>PR</text></svg>'";
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -40,57 +43,33 @@ const websiteSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} is:inline />
 
   <!-- Reader introduction -->
-  <section class="border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-white via-slate-50 to-slate-100 dark:from-slate-950 dark:via-slate-950 dark:to-slate-900 py-10 sm:py-14">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300 mb-3">Entra ID Field Notes</p>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl leading-tight">
+  <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <p class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Entra ID Field Notes</p>
+      <h1 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-3xl leading-tight">
         Practical Entra ID security guides for identity teams
       </h1>
-      <p class="text-base text-slate-700 dark:text-slate-300 max-w-3xl leading-relaxed mt-4">
-        Secure administrative access, understand Conditional Access, and put Microsoft cloud identity guidance into practice.
-        Explore step-by-step guides, architecture diagrams, and operational lessons.
+      <p class="mt-3 text-base text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed">
+        Step-by-step guides, architecture diagrams, and operational lessons for securing administrative access, Conditional Access, and Microsoft cloud identity.
       </p>
-
-      <div class="flex items-center gap-4 mt-6">
-        <img src="/assets/img/pascal-riester.png" alt="Pascal Riester" width="96" height="96" loading="eager" decoding="async"
-          class="w-14 h-14 rounded-2xl object-cover object-top ring-2 ring-blue-500/20 shadow-sm shrink-0"
-          onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232563eb%22/><text x=%2250%%22 y=%2255%%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-size=%2245%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22>PR</text></svg>'">
-        <div>
-          <p class="text-base font-bold text-slate-900 dark:text-white">By Pascal Riester</p>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-            Identity & Access Administrator • Microsoft Entra ID • Cloud Security Architect
-          </p>
-        </div>
+      <div class="mt-5 flex items-center gap-3">
+        <img src="/assets/img/pascal-riester.png" alt="" width="40" height="40" loading="eager" decoding="async"
+          class="w-10 h-10 rounded-full object-cover object-top ring-2 ring-blue-500/20 shrink-0"
+          onerror={avatarFallback}>
+        <p class="text-sm leading-snug">
+          <span class="font-semibold text-slate-900 dark:text-white">Pascal Riester</span>
+          <span class="block text-xs text-slate-500 dark:text-slate-400">Identity &amp; Access Administrator • Microsoft Entra ID • Cloud Security Architect</span>
+        </p>
       </div>
-
-      <div class="flex flex-wrap items-center gap-3 mt-6">
-        <a href="#main-content" class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition-all shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
-          Browse articles
-        </a>
-        <a href="/rss.xml" class="inline-flex items-center justify-center min-h-11 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
-          Subscribe via RSS
-        </a>
-      </div>
-      <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Add the feed to your RSS reader to follow new articles.</p>
-
-      {starterPost && (
-        <aside aria-labelledby="start-here-heading" class="mt-8 p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-          <h2 id="start-here-heading" class="text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-blue-300">Start here</h2>
-          <a href={`/${starterPost.id}/`} class="inline-flex items-center min-h-11 mt-1 text-base sm:text-lg font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
-            {starterPost.data.title}
-          </a>
-          <p class="text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">{starterPost.data.summary}</p>
-        </aside>
-      )}
     </div>
   </section>
 
   <!-- Main Article Section -->
-  <main id="main-content" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 scroll-mt-20 flex-grow w-full">
-    
-    <!-- Controls: Search & Category Filters -->
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pb-8 border-b border-slate-200 dark:border-slate-800">
-      
+  <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 scroll-mt-20 flex-grow w-full">
+
+    <!-- Controls: Category Filters & Search -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
       <!-- Category Filters -->
       <div class="flex flex-wrap items-center gap-1.5" id="category-filters" aria-label="Article categories">
         {categories.map((cat, idx) => (
@@ -110,9 +89,9 @@ const websiteSchema = {
       </div>
 
       <!-- Search Input -->
-      <div class="relative min-w-[240px]">
+      <div class="relative w-full lg:w-72 shrink-0">
         <label for="search-input" class="sr-only">Search articles and tags</label>
-        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
         </svg>
         <input
@@ -127,9 +106,8 @@ const websiteSchema = {
     </div>
 
     <!-- Stats Bar -->
-    <div class="flex items-center justify-between py-4 text-xs text-slate-500 dark:text-slate-400">
+    <div class="mt-5 mb-4 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
       <div id="articles-count" role="status" aria-live="polite">Showing <span class="font-bold text-slate-900 dark:text-white" id="count-number">{allPosts.length}</span> articles</div>
-      <div>Curated technical write-ups</div>
     </div>
 
     <div id="search-status" class="hidden mb-4 p-4 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
@@ -139,82 +117,93 @@ const websiteSchema = {
       </button>
     </div>
 
-    <!-- Article Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4" id="posts-grid">
-      {postsWithMeta.map(({ post, readingTime, postUrl }) => (
-          <article
-            class="post-card rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 hover:shadow-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all flex flex-col justify-between group"
-            data-id={post.id}
-            data-title={post.data.title.toLowerCase()}
-            data-summary={post.data.summary.toLowerCase()}
-            data-category={post.data.category}
-            data-tags={post.data.tags.join(',').toLowerCase()}
-          >
-            <div>
-              <!-- Meta Badges -->
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-900">
-                  {post.data.category}
-                </span>
-                <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                  <span>{post.data.date}</span>
-                  <span>•</span>
-                  <span>{readingTime}</span>
-                </div>
-              </div>
+    <!-- Articles: featured latest post followed by a compact list -->
+    <div class="flex flex-col gap-3" id="posts-grid">
+      {postsWithMeta.map(({ post, readingTime, postUrl, displayDate }, idx) => {
+        const cardData = {
+          'data-id': post.id,
+          'data-title': post.data.title.toLowerCase(),
+          'data-summary': post.data.summary.toLowerCase(),
+          'data-category': post.data.category,
+          'data-tags': post.data.tags.join(',').toLowerCase(),
+        };
+        const tags = idx === 0 ? post.data.tags.slice(0, 5) : post.data.tags.slice(0, 3);
+        const tagList = tags.length > 0 && (
+          <div class="flex flex-wrap gap-x-1.5">
+            {tags.map((tag: string) => (
+              <button
+                type="button"
+                data-tag={tag}
+                class="tag-filter-pill group/tag inline-flex items-center min-h-11 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              >
+                <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono group-hover/tag:bg-blue-50 group-hover/tag:text-blue-700 dark:group-hover/tag:bg-blue-950/60 dark:group-hover/tag:text-blue-300 transition-colors">#{tag}</span>
+              </button>
+            ))}
+          </div>
+        );
 
-              <!-- Title -->
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
-                <a href={postUrl} class="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950 rounded-md">
+        return idx === 0 ? (
+          <article
+            class={`post-card group overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all mb-3 ${post.data.cover ? 'md:grid md:grid-cols-2' : ''}`}
+            {...cardData}
+          >
+            {post.data.cover && (
+              <a href={postUrl} tabindex="-1" aria-hidden="true" class="relative block aspect-[16/9] md:aspect-auto md:min-h-72 bg-slate-100 dark:bg-slate-800">
+                <img src={post.data.cover} alt="" width="1600" height="900" loading="eager" decoding="async" class="absolute inset-0 w-full h-full object-cover" />
+              </a>
+            )}
+            <div class="flex flex-col p-6 sm:p-8">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+                <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-600 text-white">Latest</span>
+                <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">{post.data.category}</span>
+                <span class="text-slate-500 dark:text-slate-400"><time datetime={post.data.date}>{displayDate}</time> · {readingTime}</span>
+              </div>
+              <h2 class="mt-4 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">
+                <a href={postUrl} class="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
                   {post.data.title}
                 </a>
               </h2>
-
-              <!-- Summary -->
-              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 line-clamp-3 leading-relaxed">
+              <p class="mt-3 text-base text-slate-700 dark:text-slate-300 line-clamp-4 leading-relaxed">
                 {post.data.summary}
               </p>
-            </div>
-
-            <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800/80">
-              <!-- Tags -->
-              {post.data.tags.length > 0 && (
-                <div class="flex flex-wrap gap-1.5 mb-4">
-                  {post.data.tags.map((tag: string) => (
-                    <button
-                      type="button"
-                      data-tag={tag}
-                      class="tag-filter-pill min-h-11 min-w-11 text-[11px] px-2 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-blue-50 hover:text-blue-600 dark:hover:bg-blue-950/60 dark:hover:text-blue-400 transition-colors font-mono focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                    >
-                      #{tag}
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <!-- Read Action -->
-              <a
-                href={postUrl}
-                class="inline-flex items-center gap-1.5 min-h-11 text-xs font-bold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-              >
-                <span>Read Full Article</span>
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                </svg>
-              </a>
+              {tagList && <div class="mt-auto pt-4">{tagList}</div>}
             </div>
           </article>
-      ))}
+        ) : (
+          <article
+            class="post-card group grid sm:grid-cols-[8.5rem_minmax(0,1fr)] gap-x-6 gap-y-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-5 pt-5 pb-3 sm:px-6 sm:pt-6 hover:shadow-lg hover:border-blue-500/40 dark:hover:border-blue-500/40 transition-all"
+            {...cardData}
+          >
+            <div class="flex sm:flex-col flex-wrap gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400 sm:pt-1">
+              <time datetime={post.data.date} class="font-medium text-slate-700 dark:text-slate-300">{displayDate}</time>
+              <span aria-hidden="true" class="sm:hidden">·</span>
+              <span>{readingTime}</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-blue-700 dark:text-blue-300">{post.data.category}</p>
+              <h2 class="mt-1 text-lg sm:text-xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                <a href={postUrl} class="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">
+                  {post.data.title}
+                </a>
+              </h2>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+                {post.data.summary}
+              </p>
+              {tagList && <div class="mt-1">{tagList}</div>}
+            </div>
+          </article>
+        );
+      })}
     </div>
 
     <!-- No Results Placeholder -->
     <div id="no-results" role="status" aria-live="polite" class="hidden py-16 text-center">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 mb-3">
+        <svg class="w-6 h-6" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
         </svg>
       </div>
-      <h3 class="text-base font-bold text-slate-900 dark:text-white">No matching articles found</h3>
+      <h2 class="text-base font-bold text-slate-900 dark:text-white">No matching articles found</h2>
       <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing your search query or selecting a different category filter.</p>
       <button
         type="button"

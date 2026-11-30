@@ -86,8 +86,8 @@ All pages import `src/styles/custom.css` which provides:
 The site is built with Astro Static Site Generation (SSG):
 
 ### 4.1 Layouts & Components
-- **`src/layouts/BaseLayout.astro`**: Standard root HTML document containing meta tags, primary font preload, Anti-FOUC theme handler, accessible skip link (`#main-content`), sticky header with responsive controls (Theme toggle, RSS, Medium, GitHub), global toast handler (`showToast`), and footer.
-- **`src/layouts/PostLayout.astro`**: Layout for individual articles. Automatically injects `BlogPosting` & `BreadcrumbList` JSON-LD structured data, reading progress bar, responsive table of contents (TOC), image lightboxes, lazy-loaded Mermaid rendering, responsive table wrappers, GitHub-style callout blocks, copy buttons on code blocks, Prev/Next + Related navigation, and Medium links.
+- **`src/layouts/BaseLayout.astro`**: Standard root HTML document containing meta tags, primary font preload, Anti-FOUC theme handler, accessible skip link (`#main-content`), sticky glassmorphism header (brand, "Articles" link, icon-only RSS/Medium/GitHub buttons, theme toggle; below `sm` the links move into the `#mobile-menu` drawer), global toast handler (`showToast`), and 3-column footer (About, Navigation & Legal, Connect & Feeds).
+- **`src/layouts/PostLayout.astro`**: Layout for individual articles. The article column is capped at `46rem` and, when the post has headings, a slim sticky "On this page" TOC (`#toc-nav`) sits beside it from `lg` upwards (collapsible `<details>` TOC below `lg`). Automatically injects `BlogPosting` & `BreadcrumbList` JSON-LD structured data, reading progress bar, image lightboxes, lazy-loaded Mermaid rendering, responsive table wrappers, GitHub-style callout blocks, copy buttons on code blocks, Prev/Next + Related navigation, and Medium links.
 - **`src/components/Comments.astro`**: Lazy-loaded Giscus comments widget (`IntersectionObserver`) backed by GitHub Discussions.
 
 ### 4.2 Content Collections
@@ -111,7 +111,7 @@ Collection loader (`glob`) and Zod frontmatter schema are defined in `src/conten
 ```
 
 ### 4.3 Routing & Endpoints
-- Home page: `src/pages/index.astro` (uses lazy `/search-index.json` fetch for full-text queries)
+- Home page: `src/pages/index.astro` (compact intro, category filters + search toolbar, newest post as a featured card followed by compact article rows; uses lazy `/search-index.json` fetch for full-text queries)
 - Post articles: `src/pages/[slug].astro` (canonical URL format `/[slug]/`, using `post.id` and `render(post)`)
 - Backward compatibility: `src/pages/posts/[slug].astro` redirects legacy `/posts/[slug]/` URLs to `/[slug]/` with canonical headers.
 - Legal pages: `src/pages/impressum.astro` and `src/pages/datenschutz.astro`
@@ -156,8 +156,8 @@ Before completing any task, every agent must verify:
 - [ ] Pages use `BaseLayout` or `PostLayout`.
 - [ ] `<main>` has `id="main-content"` for accessibility.
 - [ ] Favicon uses `/favicon.svg` and `🛡️` SVG.
-- [ ] Navigation header matches the responsive glassmorphism template with theme toggle, RSS, Medium, and GitHub buttons.
-- [ ] Main container uses `max-w-5xl mx-auto px-4 sm:px-6 lg:px-8`.
+- [ ] Navigation header matches the responsive glassmorphism template with "Articles" link, theme toggle, and icon-only RSS, Medium, and GitHub buttons (mobile drawer below `sm`).
+- [ ] Main container uses `max-w-6xl mx-auto px-4 sm:px-6 lg:px-8` (constrain long-form text inside it, e.g. `max-w-4xl` or the `46rem` article column).
 - [ ] Footer uses standard 3-column layout with `#current-year` dynamic year and RSS link.
 - [ ] No hardcoded inline light/dark styles that conflict with Tailwind `dark:` classes.
 - [ ] Contrast meets WCAG AA standards.
